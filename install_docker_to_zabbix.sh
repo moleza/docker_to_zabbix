@@ -6,6 +6,7 @@ SRCDIR="$(dirname "$0")"
 INSTALLDIR="/opt/docker-logs"
 SYSTEMD_DIR="/etc/systemd/system"
 PYTHON_BIN="/usr/bin/python3"
+VENV_DIR="$INSTALLDIR/venv"
 
 # --- Create installation directory ---
 echo "[+] Creating $INSTALLDIR..."
@@ -20,12 +21,20 @@ fi
 
 sudo chown -R $USER "$INSTALLDIR"
 
-# --- Install required python libraries system-wide ---
-echo "[+] Installing required Python libraries..."
+# --- Setup Python virtual environment ---
+echo "[+] Setting up Python virtual environment..."
 sudo apt-get update
-sudo apt-get install -y python3-pip python3-venv git
-sudo pip3 install --upgrade pip
-sudo pip3 install docker python-dotenv python-dateutil
+sudo apt-get install -y python3-venv git
+if [ ! -d "$VENV_DIR" ]; then
+    sudo -u $USER $PYTHON_BIN -m venv "$VENV_DIR"
+fi
+
+# --- Install required python libraries in venv ---
+echo "[+] Installing Python libraries into venv..."
+source "$VENV_DIR/bin/activate"
+"$VENV_DIR/bin/pip" install --upgrade pip
+"$VENV_DIR/bin/pip" install docker python-dotenv python-dateutil
+deactivate
 
 # --- Install zabbix-sender binary ---
 echo "[+] Installing zabbix-sender..."
