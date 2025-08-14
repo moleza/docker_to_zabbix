@@ -7,5 +7,5 @@ After=docker.service network-online.target
 Type=oneshot
 User=sheldon
 WorkingDirectory=/opt/docker-logs
-ExecStart=/usr/bin/python3 /opt/docker-logs/docker_to_zabbix.py
+ExecStart=/opt/docker-logs/venv/bin/python /opt/docker-logs/docker_to_zabbix.py
 EnvironmentFile=/opt/docker-logs/.env
