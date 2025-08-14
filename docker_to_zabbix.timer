@@ -1,0 +1,10 @@
+[Unit]
+Description=Run docker_to_zabbix.py every 10 seconds
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=10s
+Unit=docker_to_zabbix.service
+
+[Install]
+WantedBy=timers.target

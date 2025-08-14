@@ -1,0 +1,11 @@
+[Unit]
+Description=Fetch Docker logs and send to Zabbix
+Wants=docker.service
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+User=sheldon
+WorkingDirectory=/opt/docker-logs
+ExecStart=/usr/bin/python3 /opt/docker-logs/docker_to_zabbix.py
+EnvironmentFile=/opt/docker-logs/.env
